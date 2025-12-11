@@ -1,38 +1,242 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.header {
+  margin-bottom: 30px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.header h1 {
+  color: #ff6b9d;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.author {
+  color: #888;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.cat-container {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.cat {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.cat.happy {
+  animation: bounce 0.6s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.cat-face {
+  width: 150px;
+  height: 150px;
+  background: #ffb347;
+  border-radius: 50%;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ear {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 40px solid #ffb347;
+  position: absolute;
+  top: -20px;
+}
+
+.ear-left {
+  left: 20px;
+  transform: rotate(-20deg);
+}
+
+.ear-right {
+  right: 20px;
+  transform: rotate(20deg);
+}
+
+.eye {
+  width: 20px;
+  height: 25px;
+  background: #333;
+  border-radius: 50%;
+  position: absolute;
+  top: 50px;
+  animation: blink 3s infinite;
+}
+
+.eye-left {
+  left: 45px;
+}
+
+.eye-right {
+  right: 45px;
+}
+
+.pupil {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+}
+
+@keyframes blink {
+  0%, 90%, 100% {
+    height: 25px;
+  }
+  95% {
+    height: 3px;
+  }
+}
+
+.nose {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid #ff6b9d;
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mouth {
+  width: 30px;
+  height: 15px;
+  border: 3px solid #333;
+  border-top: none;
+  border-radius: 0 0 30px 30px;
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s ease;
+}
+
+.mouth.smile {
+  width: 40px;
+  height: 20px;
+  border-radius: 0 0 50px 50px;
+}
+
+.info {
+  margin: 30px 0;
+}
+
+.instruction {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.counter {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff6b9d;
+  margin-top: 15px;
+}
+
+.buttons {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  gap: 15px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.pet-button {
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.pet-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 107, 157, 0.4);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.pet-button:active {
+  transform: translateY(0);
+}
+
+.reset-button {
+  background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 100%);
+  color: #333;
+}
+
+.reset-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(168, 230, 207, 0.4);
+}
+
+.reset-button:active {
+  transform: translateY(0);
+}
+
+.footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.footer p {
+  color: #aaa;
+  font-size: 0.85rem;
+  font-style: italic;
 }
